@@ -104,7 +104,7 @@ namespace TextToSpeech.Tests
         [Test]
         public void FindUsage_ReadsTheInteractionsResponse()
         {
-            var json = File.ReadAllText(Path.GetFullPath("Packages/com.arlorean.texttospeech/Tests/Editor/Data/gemini-interactions-response.json"));
+            var json = File.ReadAllText(Path.GetFullPath("Packages/com.arlorean.text-to-speech/Tests/Editor/Data/gemini-interactions-response.json"));
             Assert.That(GeminiTtsBackend.FindUsage(Json.Parse(json)), Is.EqualTo(((int?)3, (int?)36)));
         }
 

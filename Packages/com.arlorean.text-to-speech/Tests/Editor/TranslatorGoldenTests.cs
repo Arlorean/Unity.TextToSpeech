@@ -17,7 +17,7 @@ namespace TextToSpeech.Tests
     /// </summary>
     public class TranslatorGoldenTests
     {
-        static string GoldenDir => Path.GetFullPath("Packages/com.arlorean.texttospeech/Tests/Editor/Golden");
+        static string GoldenDir => Path.GetFullPath("Packages/com.arlorean.text-to-speech/Tests/Editor/Golden");
 
         static readonly string[] k_AzureStyles = { "cheerful", "chat", "sad", "whispering" };
 

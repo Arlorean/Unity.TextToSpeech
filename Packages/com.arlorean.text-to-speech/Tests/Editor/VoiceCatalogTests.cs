@@ -9,7 +9,7 @@ namespace TextToSpeech.Tests
     public class VoiceCatalogTests
     {
         static string Fixture(string name) =>
-            File.ReadAllText(Path.Combine(Path.GetFullPath("Packages/com.arlorean.texttospeech/Tests/Editor/Data"), name));
+            File.ReadAllText(Path.Combine(Path.GetFullPath("Packages/com.arlorean.text-to-speech/Tests/Editor/Data"), name));
 
         [Test]
         public void Gemini_ParsePage_ReadsVoicesAndNextToken()

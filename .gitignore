@@ -57,9 +57,16 @@ desktop.ini
 # ---------------------------------------------------------------------------
 # Local test output and working files
 # ---------------------------------------------------------------------------
-# Clips generated while testing the tool (default output folder)
+# Clips generated while testing the tool (default output folder), and the
+# sample actors, lines and scenes that use them. These stay local until the
+# right to redistribute every service's generated audio is confirmed (see
+# "Sample content" in the design doc).
 /Assets/Audio/
 /Assets/Audio.meta
+/Assets/Dialogue/
+/Assets/Dialogue.meta
+/Assets/Scenes/
+/Assets/Scenes.meta
 
 # Backups written by "Embed Captions in Existing Clips"
 /TextToSpeechBackups/

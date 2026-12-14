@@ -3,10 +3,16 @@
 **Install from git URL:**
 
 ```
-https://github.com/Arlorean/Unity.TextToSpeech.git?path=/Packages/com.arlorean.texttospeech
+https://github.com/Arlorean/Unity.TextToSpeech.git?path=Packages/com.arlorean.text-to-speech
 ```
 
-In Unity, open **Window › Package Manager**, click **+** › **Install package from git URL...**, paste the URL above and click **Install**. To pin a release, add its tag to the end, for example `...?path=/Packages/com.arlorean.texttospeech#v0.1.0`.
+In Unity, open **Window › Package Manager**, click **+** › **Install package from git URL...**, paste the URL above and click **Install**. To pin a release, add its tag to the end, for example `...?path=Packages/com.arlorean.text-to-speech#v0.1.1`.
+
+Or add this line to `dependencies` in your project's `Packages/manifest.json`:
+
+```json
+"com.arlorean.text-to-speech": "https://github.com/Arlorean/Unity.TextToSpeech.git?path=Packages/com.arlorean.text-to-speech#v0.1.1"
+```
 
 ---
 
@@ -71,7 +77,7 @@ Each service supports different things. A tag that a service can't use is droppe
 
 Each line also has a plain-text **Direction** field for whole-line acting notes ("tired, bitter"). Gemini uses it as a style instruction. Azure uses it only when it names a style the voice supports. Chirp ignores it.
 
-To see exactly what will be sent, open **Preview** on the Dialogue Line inspector.
+To see exactly what will be sent, open **Request preview** on the Dialogue Line inspector.
 
 ## Using lines at runtime
 
@@ -113,13 +119,14 @@ Under **Tools › Text to Speech**:
 This repository is a Unity project used to develop the package:
 
 ```
-Packages/com.arlorean.texttospeech/   the package (what the git URL installs)
-  Runtime/                            ScriptableObjects your game can use
-  Editor/                             markup parser, service backends, inspectors, settings
-  Tests/Editor/                       edit-mode tests (VOML parser, translator golden files, ...)
-Assets/                               sample actors and lines used while developing
-Docs/                                 design notes
+Packages/com.arlorean.text-to-speech/   the package (what the git URL installs)
+  Runtime/                              ScriptableObjects your game can use
+  Editor/                               markup parser, service backends, inspectors, settings
+  Tests/Editor/                         edit-mode tests (VOML parser, translator golden files, ...)
+Docs/Design.md                          design notes and decisions
 ```
+
+The repository has no sample voice actors, lines or generated clips yet. They will be added once the right to redistribute audio from every service is confirmed; see [Sample content and licensing](Docs/Design.md#sample-content-and-licensing).
 
 To run the tests, open the project in Unity and use **Window › General › Test Runner › EditMode**.
 

@@ -1,12 +1,13 @@
 {
-  "name": "com.arlorean.texttospeech",
-  "version": "0.1.0",
+  "name": "com.arlorean.text-to-speech",
+  "version": "0.1.1",
   "displayName": "Text to Speech",
   "description": "Editor tooling that turns dialogue lines written in a small SSML-like markup (VOML) into voiced AudioClips with timed captions, using Gemini TTS, Google Cloud Chirp 3 HD or Azure AI Speech. API keys stay on your machine and nothing calls a TTS service from a player build.",
   "unity": "6000.0",
   "documentationUrl": "https://github.com/Arlorean/Unity.TextToSpeech#readme",
-  "changelogUrl": "https://github.com/Arlorean/Unity.TextToSpeech/commits/main",
-  "licensesUrl": "https://github.com/Arlorean/Unity.TextToSpeech/blob/main/LICENSE.md",
+  "changelogUrl": "https://github.com/Arlorean/Unity.TextToSpeech/blob/main/Packages/com.arlorean.text-to-speech/CHANGELOG.md",
+  "licensesUrl": "https://github.com/Arlorean/Unity.TextToSpeech/blob/main/Packages/com.arlorean.text-to-speech/LICENSE.md",
+  "license": "MIT",
   "keywords": [
     "tts",
     "text-to-speech",

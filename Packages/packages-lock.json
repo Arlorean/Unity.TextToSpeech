@@ -1,7 +1,7 @@
 {
   "dependencies": {
-    "com.arlorean.texttospeech": {
-      "version": "file:com.arlorean.texttospeech",
+    "com.arlorean.text-to-speech": {
+      "version": "file:com.arlorean.text-to-speech",
       "depth": 0,
       "source": "embedded",
       "dependencies": {

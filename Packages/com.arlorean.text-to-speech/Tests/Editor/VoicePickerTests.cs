@@ -14,7 +14,7 @@ namespace TextToSpeech.Tests
 
         static List<GeminiVoiceCatalog.VoiceInfo> All =>
             s_All ??= GeminiVoiceCatalog.ParsePage(
-                "{\"voices\": " + File.ReadAllText(Path.GetFullPath("Packages/com.arlorean.texttospeech/Tests/Editor/Data/gemini-voices-all.json")) + "}",
+                "{\"voices\": " + File.ReadAllText(Path.GetFullPath("Packages/com.arlorean.text-to-speech/Tests/Editor/Data/gemini-voices-all.json")) + "}",
                 out _);
 
         [Test]
