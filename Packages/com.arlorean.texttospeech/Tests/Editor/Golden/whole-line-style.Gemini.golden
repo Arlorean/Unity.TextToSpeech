@@ -1,0 +1,31 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "input": [
+    {
+      "type": "user_input",
+      "content": [
+        {
+          "type": "text",
+          "text": "Keep your voice down. <sigh> They can hear us.",
+          "annotations": [
+            {
+              "type": "speech_metadata",
+              "style": "gravelly, weary veteran; angry; whispering (strongly)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "response_format": {
+    "type": "audio"
+  },
+  "generation_config": {
+    "speech_config": [
+      {
+        "voice": "Kore"
+      }
+    ]
+  }
+}
+--- diagnostics ---

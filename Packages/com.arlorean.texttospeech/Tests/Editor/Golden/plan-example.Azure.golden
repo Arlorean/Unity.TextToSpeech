@@ -1,0 +1,4 @@
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="http://www.w3.org/2001/mstts" xml:lang="en-GB"><voice name="en-GB-RyanNeural">Wait... <break time="250ms"/> did you hear that? I told you <emphasis level="moderate">never</emphasis> to come back. The <phoneme alphabet="ipa" ph="ˈvæl.ɪ.ɡɑːr">Valigar</phoneme> are <prosody rate="slow">coming</prosody>.</voice></speak>
+--- diagnostics ---
+Warning: Azure: en-GB-RyanNeural has no "whispering urgently" style (it has: cheerful, chat, sad, whispering); dropped.
+Warning: Azure: <sound name="gasp"> dropped (no vocal sounds).

@@ -1,0 +1,31 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "input": [
+    {
+      "type": "user_input",
+      "content": [
+        {
+          "type": "text",
+          "text": "Good morning! Lovely day for it.",
+          "annotations": [
+            {
+              "type": "speech_metadata",
+              "style": "gravelly, weary veteran; cheerful"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "response_format": {
+    "type": "audio"
+  },
+  "generation_config": {
+    "speech_config": [
+      {
+        "voice": "Kore"
+      }
+    ]
+  }
+}
+--- diagnostics ---

@@ -1,0 +1,77 @@
+# ---------------------------------------------------------------------------
+# Unity generated
+# ---------------------------------------------------------------------------
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/[Aa]ssets/[Ss]treamingAssets/aa/
+/[Aa]ssets/[Ss]treamingAssets/aa.meta
+sysinfo.txt
+crashlytics-build.properties
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# IDE / project files Unity regenerates
+.vs/
+.vscode/
+.idea/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------------
+# Secrets: never commit API keys
+# ---------------------------------------------------------------------------
+# Text to Speech keys live in UserSettings/ (already ignored above); ignored
+# explicitly too, anywhere, in case UserSettings/ is ever un-ignored.
+**/TextToSpeechCredentials.json
+**/TextToSpeechUsage.json
+.env
+.env.*
+
+# ---------------------------------------------------------------------------
+# Local test output and working files
+# ---------------------------------------------------------------------------
+# Clips generated while testing the tool (default output folder)
+/Assets/Audio/
+/Assets/Audio.meta
+
+# Backups written by "Embed Captions in Existing Clips"
+/TextToSpeechBackups/
+
+# Scratch folder the edit-mode tests create and delete
+/Assets/TextToSpeechTestTemp/
+/Assets/TextToSpeechTestTemp.meta
+
+# Local AI-assistant tooling and session notes
+.mcp.json
+.claude/
+/plans/
+
+# Saved web pages used as reference while developing
+/Docs/*.mhtml

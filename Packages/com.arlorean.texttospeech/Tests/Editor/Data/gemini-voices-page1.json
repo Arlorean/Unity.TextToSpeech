@@ -1,0 +1,70 @@
+{
+ "voices": [
+  {
+   "id": "ar-001-advisor-1",
+   "type": "prebuilt",
+   "display_name": "Authoritative Advisor 1",
+   "language_code": "ar-001",
+   "region_code": "001",
+   "accent": "Modern Standard Arabic",
+   "persona": "High-Trust Advisor / Authoritative Advisor (Lawyer)",
+   "context": "Enterprise Agent",
+   "gender": "female",
+   "pitch": "medium",
+   "description": "48-year-old Lawyer from the Arab World. Speaks Modern Standard Arabic. Currently sitting on couch. Tone is professional yet approachable."
+  },
+  {
+   "id": "en-gb-advisor-1",
+   "type": "prebuilt",
+   "display_name": "Authoritative Advisor 1",
+   "language_code": "en-GB",
+   "region_code": "GB",
+   "accent": "Winchester English",
+   "persona": "High-Trust Advisor / Authoritative Advisor (Lawyer)",
+   "context": "Enterprise Agent",
+   "gender": "female",
+   "pitch": "medium",
+   "description": "30-year-old Lawyer from Winchester. Speaks with a Winchester English accent. Currently at a meditation retreat. Tone is professional yet approachable."
+  },
+  {
+   "id": "en-us-sami",
+   "type": "prebuilt",
+   "display_name": "Sami",
+   "language_code": "en-US",
+   "region_code": "US",
+   "accent": "East Coast",
+   "persona": "Storyteller & Narrator (Nature Documentary Narrator)",
+   "context": "Content & Media",
+   "gender": "female",
+   "pitch": "low",
+   "description": "64-year-old Nature Documentary Narrator from the East Coast. Speaks with an East Coast accent. Voice is cool, confident, and collaborative."
+  },
+  {
+   "id": "en-us-zali",
+   "type": "prebuilt",
+   "display_name": "Zali",
+   "language_code": "en-US",
+   "region_code": "US",
+   "accent": "Northwest",
+   "persona": "Character & Theatrical (Comedian)",
+   "context": "Entertainment & Gaming",
+   "gender": "female",
+   "pitch": "medium",
+   "description": "62-year-old Comedian from the Northwest. Speaks with a Northwest accent. Voice is engaging and empathic."
+  },
+  {
+   "id": "kore",
+   "type": "prebuilt",
+   "display_name": "Kore",
+   "language_code": "en-US",
+   "region_code": "US",
+   "accent": "General American",
+   "persona": "News & Podcast Host",
+   "context": "Content & Media",
+   "gender": "female",
+   "pitch": "medium",
+   "description": "Firm, direct, and authoritative voice with a medium pitch. Recommended for news reports or official messages."
+  }
+ ],
+ "next_page_token": "TOKEN2"
+}

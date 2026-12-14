@@ -1,0 +1,52 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "input": [
+    {
+      "type": "user_input",
+      "content": [
+        {
+          "type": "text",
+          "text": "Wait... <short pause> did you hear that?",
+          "annotations": [
+            {
+              "type": "speech_metadata",
+              "style": "gravelly, weary veteran; whispering urgently"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "<gasp> I told you NEVER to come back. The Valigar are",
+          "annotations": [
+            {
+              "type": "speech_metadata",
+              "style": "gravelly, weary veteran"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "coming.",
+          "annotations": [
+            {
+              "type": "speech_metadata",
+              "style": "gravelly, weary veteran; speaking slowly"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "response_format": {
+    "type": "audio"
+  },
+  "generation_config": {
+    "speech_config": [
+      {
+        "voice": "Kore"
+      }
+    ]
+  }
+}
+--- diagnostics ---
+Warning: Gemini: no phonetic input; 'Valigar' is read as written.

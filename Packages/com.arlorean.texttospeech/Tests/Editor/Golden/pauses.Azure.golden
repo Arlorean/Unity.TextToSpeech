@@ -1,0 +1,2 @@
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="http://www.w3.org/2001/mstts" xml:lang="en-GB"><voice name="en-GB-RyanNeural">One <break time="250ms"/> two <break time="500ms"/> three <break time="1000ms"/> four <break time="700ms"/> five <break time="300ms"/> six.</voice></speak>
+--- diagnostics ---

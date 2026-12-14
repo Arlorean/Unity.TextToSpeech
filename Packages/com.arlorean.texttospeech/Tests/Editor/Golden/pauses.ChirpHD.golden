@@ -1,0 +1,15 @@
+{
+  "input": {
+    "ssml": "<speak>One <break time=\"250ms\"/> two <break time=\"500ms\"/> three <break time=\"1000ms\"/> four <break time=\"700ms\"/> five <break time=\"300ms\"/> six.</speak>"
+  },
+  "voice": {
+    "languageCode": "en-GB",
+    "name": "en-GB-Chirp3-HD-Charon"
+  },
+  "audioConfig": {
+    "audioEncoding": "LINEAR16",
+    "sampleRateHertz": 24000,
+    "speakingRate": 1
+  }
+}
+--- diagnostics ---

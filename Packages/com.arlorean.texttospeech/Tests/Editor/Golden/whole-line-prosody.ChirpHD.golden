@@ -1,0 +1,16 @@
+{
+  "input": {
+    "ssml": "<speak><prosody rate=\"slow\" pitch=\"-2st\">I <prosody volume=\"+2dB\">never</prosody> wanted <prosody volume=\"+2dB\">any</prosody> of this.</prosody></speak>"
+  },
+  "voice": {
+    "languageCode": "en-GB",
+    "name": "en-GB-Chirp3-HD-Charon"
+  },
+  "audioConfig": {
+    "audioEncoding": "LINEAR16",
+    "sampleRateHertz": 24000,
+    "speakingRate": 1
+  }
+}
+--- diagnostics ---
+Warning: Chirp: the Direction field has no equivalent and is ignored.

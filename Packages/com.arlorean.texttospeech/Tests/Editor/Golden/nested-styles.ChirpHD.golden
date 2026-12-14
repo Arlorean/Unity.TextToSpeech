@@ -1,0 +1,18 @@
+{
+  "input": {
+    "ssml": "<speak>Normal words, then sad words with nested cheer and <prosody volume=\"+2dB\">chat inside emph</prosody>.</speak>"
+  },
+  "voice": {
+    "languageCode": "en-GB",
+    "name": "en-GB-Chirp3-HD-Charon"
+  },
+  "audioConfig": {
+    "audioEncoding": "LINEAR16",
+    "sampleRateHertz": 24000,
+    "speakingRate": 1
+  }
+}
+--- diagnostics ---
+Warning: Chirp: <style name="sad"> dropped (no speaking styles); its words are kept.
+Warning: Chirp: <style name="cheerful"> dropped (no speaking styles); its words are kept.
+Warning: Chirp: <style name="chat"> dropped (no speaking styles); its words are kept.

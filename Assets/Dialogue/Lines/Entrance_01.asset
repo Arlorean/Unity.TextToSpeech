@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 740c51cc382311c4b8747ec51141b32e, type: 3}
+  m_Name: Entrance_01
+  m_EditorClassIdentifier: TextToSpeech.Runtime::TextToSpeech.DialogueLine
+  actor: {fileID: 11400000, guid: 1389f3d8e4ae69f459d675fbfb09038a, type: 2}
+  markup: 'The docking codes that came with the map worked! '
+  direction: 
+  currentClip: {fileID: 8300000, guid: b0f96420438e65a4f80b7aabd3eaa4a0, type: 3}
+  takes:
+  - clip: {fileID: 8300000, guid: 3d3b927d30de9554aa746c74f2e3d7e4, type: 3}
+    backend: 0
+    model: gemini-3.8-flash-tts
+    voice: en-gb-tutor-21
+    changeHash: 111058beabd7e62001c67075a98e90c0789b138bf392f3249b1a5438d488d5b8
+    markupSnapshot: 'The docking codes that came with the map worked! '
+    directionSnapshot: 
+    createdUtc: 2026-12-11T18:04:38.6894237Z
+    captions:
+    - start: 0
+      end: 2.9875
+      text: The docking codes that came with the map worked!
+    costUsd: 0.0006895
+    costBasis: billed
+    inputTokens: 11
+    outputTokens: 76
+    billedCharacters: 0
+  - clip: {fileID: 8300000, guid: b0f96420438e65a4f80b7aabd3eaa4a0, type: 3}
+    backend: 0
+    model: gemini-3.8-flash-tts
+    voice: en-us-assistant-1
+    changeHash: 97e78162be025b61ca0a9147b25404f6fdef23f5fe3977ce6694046ab6932111
+    markupSnapshot: 'The docking codes that came with the map worked! '
+    directionSnapshot: 
+    createdUtc: 2026-12-11T18:06:54.0693001Z
+    captions:
+    - start: 0
+      end: 2.2904167
+      text: The docking codes that came with the map worked!
+    costUsd: 0.0005365
+    costBasis: billed
+    inputTokens: 11
+    outputTokens: 59
+    billedCharacters: 0

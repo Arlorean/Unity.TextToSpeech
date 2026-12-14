@@ -1,0 +1,16 @@
+{
+  "input": {
+    "ssml": "<speak>Tom &amp; Jerry said 5 &lt; 6, &quot;obviously&quot;. Visit the <sub alias=\"World Wide Web\">WWW</sub>, ask the <say-as interpret-as=\"characters\">AI</say-as> about <say-as interpret-as=\"cardinal\">42</say-as> things.</speak>"
+  },
+  "voice": {
+    "languageCode": "en-GB",
+    "name": "en-GB-Chirp3-HD-Charon"
+  },
+  "audioConfig": {
+    "audioEncoding": "LINEAR16",
+    "sampleRateHertz": 24000,
+    "speakingRate": 1
+  }
+}
+--- diagnostics ---
+Warning: Chirp: <sound name="hiccup"> dropped (no vocal sounds).

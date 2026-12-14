@@ -1,0 +1,31 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "input": [
+    {
+      "type": "user_input",
+      "content": [
+        {
+          "type": "text",
+          "text": "I NEVER wanted ANY of this.",
+          "annotations": [
+            {
+              "type": "speech_metadata",
+              "style": "gravelly, weary veteran; tired, bitter; speaking slowly, lower pitch"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "response_format": {
+    "type": "audio"
+  },
+  "generation_config": {
+    "speech_config": [
+      {
+        "voice": "Kore"
+      }
+    ]
+  }
+}
+--- diagnostics ---

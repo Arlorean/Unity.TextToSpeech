@@ -1,0 +1,71 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "input": [
+    {
+      "type": "user_input",
+      "content": [
+        {
+          "type": "text",
+          "text": "Normal words, then",
+          "annotations": [
+            {
+              "type": "speech_metadata",
+              "style": "gravelly, weary veteran"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "sad words with",
+          "annotations": [
+            {
+              "type": "speech_metadata",
+              "style": "gravelly, weary veteran; sad"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "nested cheer",
+          "annotations": [
+            {
+              "type": "speech_metadata",
+              "style": "gravelly, weary veteran; sad; cheerful"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "and",
+          "annotations": [
+            {
+              "type": "speech_metadata",
+              "style": "gravelly, weary veteran"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "CHAT INSIDE EMPH.",
+          "annotations": [
+            {
+              "type": "speech_metadata",
+              "style": "gravelly, weary veteran; chat"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "response_format": {
+    "type": "audio"
+  },
+  "generation_config": {
+    "speech_config": [
+      {
+        "voice": "Kore"
+      }
+    ]
+  }
+}
+--- diagnostics ---

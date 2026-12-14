@@ -1,0 +1,17 @@
+{
+  "input": {
+    "ssml": "<speak>Wait... <break time=\"250ms\"/> did you hear that? I told you <prosody volume=\"+2dB\">never</prosody> to come back. The <phoneme alphabet=\"ipa\" ph=\"ˈvæl.ɪ.ɡɑːr\">Valigar</phoneme> are <prosody rate=\"slow\">coming</prosody>.</speak>"
+  },
+  "voice": {
+    "languageCode": "en-GB",
+    "name": "en-GB-Chirp3-HD-Charon"
+  },
+  "audioConfig": {
+    "audioEncoding": "LINEAR16",
+    "sampleRateHertz": 24000,
+    "speakingRate": 1
+  }
+}
+--- diagnostics ---
+Warning: Chirp: <style name="whispering urgently"> dropped (no speaking styles); its words are kept.
+Warning: Chirp: <sound name="gasp"> dropped (no vocal sounds).

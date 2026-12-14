@@ -1,0 +1,4 @@
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="http://www.w3.org/2001/mstts" xml:lang="en-GB"><voice name="en-GB-RyanNeural">Normal words, then <mstts:express-as style="sad">sad words with nested cheer</mstts:express-as> and <emphasis level="moderate">chat inside emph</emphasis>.</voice></speak>
+--- diagnostics ---
+Warning: Azure: <style name="cheerful"> can't be nested inside another style, <emph> or <prosody>; its words are kept without it.
+Warning: Azure: <style name="chat"> can't be nested inside another style, <emph> or <prosody>; its words are kept without it.

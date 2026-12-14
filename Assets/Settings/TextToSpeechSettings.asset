@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8497e630acf2d24f96093763e671cae, type: 3}
+  m_Name: TextToSpeechSettings
+  m_EditorClassIdentifier: TextToSpeech.Editor::TextToSpeech.Editor.TextToSpeechSettings
+  outputDirectory: Assets/Audio/TextToSpeech/Generated
+  geminiEndpoint: https://generativelanguage.googleapis.com/v1beta/interactions
+  chirpEndpoint: https://texttospeech.googleapis.com/v1/text:synthesize
+  chirpEmphasisVolume: +2dB
+  azureRegion: uksouth
+  azureEmphasisAsProsody: 0
+  pauseShortMs: 250
+  pauseMediumMs: 500
+  pauseLongMs: 1000
+  importLoadType: 0
+  importForceToMono: 1
+  importCompressionFormat: 0

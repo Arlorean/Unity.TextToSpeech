@@ -1,0 +1,4 @@
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="http://www.w3.org/2001/mstts" xml:lang="en-GB"><voice name="en-GB-RyanNeural"><mstts:express-as style="whispering" styledegree="1.5">Keep your voice down. They can hear us.</mstts:express-as></voice></speak>
+--- diagnostics ---
+Warning: Azure: the Direction field is ignored because a <style> covers the whole line.
+Warning: Azure: <sound name="sigh"> dropped (no vocal sounds).

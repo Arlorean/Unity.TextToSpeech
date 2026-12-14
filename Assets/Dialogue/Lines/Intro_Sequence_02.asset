@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 740c51cc382311c4b8747ec51141b32e, type: 3}
+  m_Name: Intro_Sequence_02
+  m_EditorClassIdentifier: TextToSpeech.Runtime::TextToSpeech.DialogueLine
+  actor: {fileID: 11400000, guid: 4c0132b9b50132c4399c169dfe3f90a6, type: 2}
+  markup: 'Look, there''s something really weird going on here. '
+  direction: 
+  backend: 0
+  currentClip: {fileID: 8300000, guid: f0a8e7c4a2ce5774c824ba6d1cf4a730, type: 3}
+  takes:
+  - clip: {fileID: 8300000, guid: f0a8e7c4a2ce5774c824ba6d1cf4a730, type: 3}
+    backend: 0
+    model: gemini-3.8-flash-tts
+    voice: en-gb-storyteller-2
+    changeHash: 00941af7ac9b3c68233e3c4a0fa7db12bd2f4a081ca63ab4a5f80daccc1bb3f6
+    markupSnapshot: 'Look, there''s something really weird going on here. '
+    directionSnapshot: 
+    createdUtc: 2026-11-09T11:44:57.5484507Z
+    captions:
+    - start: 0.19916667
+      end: 3.3061666
+      text: Look, there's something really weird going on here.
+    costUsd: 0.0007985
+    costBasis: derived
+    inputTokens: 13
+    outputTokens: 88
+    billedCharacters: 0

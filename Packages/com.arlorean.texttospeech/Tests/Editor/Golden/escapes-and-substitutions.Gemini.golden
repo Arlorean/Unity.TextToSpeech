@@ -1,0 +1,32 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "input": [
+    {
+      "type": "user_input",
+      "content": [
+        {
+          "type": "text",
+          "text": "Tom & Jerry said 5 6, \"obviously\". Visit the World Wide Web, ask the AI about 42 things <hiccup>.",
+          "annotations": [
+            {
+              "type": "speech_metadata",
+              "style": "gravelly, weary veteran"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "response_format": {
+    "type": "audio"
+  },
+  "generation_config": {
+    "speech_config": [
+      {
+        "voice": "Kore"
+      }
+    ]
+  }
+}
+--- diagnostics ---
+Warning: Gemini: <hiccup> isn't one of the recommended vocal tags (sigh, laugh, chuckle, giggle, gasp, cough, breath, sniff, sob, yawn, groan, scream); it may be read aloud.

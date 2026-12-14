@@ -1,0 +1,135 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 740c51cc382311c4b8747ec51141b32e, type: 3}
+  m_Name: Intro_01
+  m_EditorClassIdentifier: TextToSpeech.Runtime::TextToSpeech.DialogueLine
+  actor: {fileID: 11400000, guid: 817138b43b5955f4fbb45f13a8b08e98, type: 2}
+  markup: "<style name=\"whispering urgently\">Wait... <pause len=\"short\"/> did you hear that?</style>\n<sound name=\"gasp\"/> I told you <emph>never</emph> to come back.\nThe <phoneme ipa=\"\u02C8v\xE6l.\u026A.\u0261\u0251\u02D0r\">Valigar</phoneme> are <prosody rate=\"slow\">coming</prosody>."
+  direction: 
+  backend: 0
+  currentClip: {fileID: 8300000, guid: 00fa44bc9b9b8d84991a411e6970cbac, type: 3}
+  takes:
+  - clip: {fileID: 8300000, guid: de077f887696e2747aad6b3777717fab, type: 3}
+    backend: 0
+    model: gemini-3.8-flash-tts
+    voice: Kore
+    changeHash: c1aef50f5e7fea410406c167a8d3b598341eb4fd26c3db4139339cb2bc615132
+    markupSnapshot: "<style name=\"whispering urgently\">Wait... <pause len=\"short\"/> did you hear that?</style>\n<sound name=\"gasp\"/> I told you <emph>never</emph> to come back.\nThe <phoneme ipa=\"\u02C8v\xE6l.\u026A.\u0261\u0251\u02D0r\">Valigar</phoneme> are <prosody rate=\"slow\">coming</prosody>."
+    directionSnapshot: 
+    createdUtc: 2026-11-03T10:46:43.6145388Z
+    captions:
+    - start: 0.31866667
+      end: 2.5244374
+      text: Wait... did you hear that?
+    - start: 2.5244374
+      end: 6.338479
+      text: '[gasp] I told you never to come back.'
+    - start: 6.338479
+      end: 8.265417
+      text: The Valigar are coming.
+    costUsd: 0.0019565
+    costBasis: derived
+    inputTokens: 25
+    outputTokens: 216
+    billedCharacters: 0
+  - clip: {fileID: 8300000, guid: fd94403da54431e4eb8c681fa57f1f86, type: 3}
+    backend: 0
+    model: gemini-3.8-flash-tts
+    voice: Kore
+    changeHash: c1aef50f5e7fea410406c167a8d3b598341eb4fd26c3db4139339cb2bc615132
+    markupSnapshot: "<style name=\"whispering urgently\">Wait... <pause len=\"short\"/> did you hear that?</style>\n<sound name=\"gasp\"/> I told you <emph>never</emph> to come back.\nThe <phoneme ipa=\"\u02C8v\xE6l.\u026A.\u0261\u0251\u02D0r\">Valigar</phoneme> are <prosody rate=\"slow\">coming</prosody>."
+    directionSnapshot: 
+    createdUtc: 2026-11-03T10:47:17.3390313Z
+    captions:
+    - start: 0.31866667
+      end: 2.8182082
+      text: Wait... did you hear that?
+    - start: 2.8182082
+      end: 5.825625
+      text: '[gasp] I told you never to come back.'
+    - start: 5.825625
+      end: 8.464583
+      text: The Valigar are coming.
+    costUsd: 0.0019835
+    costBasis: derived
+    inputTokens: 25
+    outputTokens: 219
+    billedCharacters: 0
+  - clip: {fileID: 8300000, guid: ea706f2a79ac56c45a9a1e79db8f366a, type: 3}
+    backend: 1
+    model: chirp3-hd
+    voice: en-GB-Chirp3-HD-Charon
+    changeHash: bdb43b67c46d51055238e64cdfe3fd988dac7371e10bc06f1a9e15cc4b123371
+    markupSnapshot: "<style name=\"whispering urgently\">Wait... <pause len=\"short\"/> did you hear that?</style>\n<sound name=\"gasp\"/> I told you <emph>never</emph> to come back.\nThe <phoneme ipa=\"\u02C8v\xE6l.\u026A.\u0261\u0251\u02D0r\">Valigar</phoneme> are <prosody rate=\"slow\">coming</prosody>."
+    directionSnapshot: 
+    createdUtc: 2026-11-03T10:49:33.0059646Z
+    captions:
+    - start: 0.019916667
+      end: 2.0364792
+      text: Wait... did you hear that?
+    - start: 2.0364792
+      end: 5.4521875
+      text: '[gasp] I told you never to come back.'
+    - start: 5.4521875
+      end: 8.613958
+      text: The Valigar are coming.
+    costUsd: 0.00699
+    costBasis: derived
+    inputTokens: 0
+    outputTokens: 0
+    billedCharacters: 233
+  - clip: {fileID: 8300000, guid: 9e04240b3eee73b4a85b78f238b5489c, type: 3}
+    backend: 2
+    model: neural
+    voice: en-GB-RyanNeural
+    changeHash: 8da7b98cc5a6ee50ef40e94fbf0cc4d89af19abb5c1de843c158de0f721a2906
+    markupSnapshot: "<style name=\"whispering urgently\">Wait... <pause len=\"short\"/> did you hear that?</style>\n<sound name=\"gasp\"/> I told you <emph>never</emph> to come back.\nThe <phoneme ipa=\"\u02C8v\xE6l.\u026A.\u0261\u0251\u02D0r\">Valigar</phoneme> are <prosody rate=\"slow\">coming</prosody>."
+    directionSnapshot: 
+    createdUtc: 2026-11-03T10:49:42.6656586Z
+    captions:
+    - start: 0.17925
+      end: 3.0821042
+      text: Wait... did you hear that?
+    - start: 3.0821042
+      end: 5.5169168
+      text: '[gasp] I told you never to come back.'
+    - start: 5.5169168
+      end: 7.379125
+      text: The Valigar are coming.
+    costUsd: 0.007065
+    costBasis: derived
+    inputTokens: 0
+    outputTokens: 0
+    billedCharacters: 471
+  - clip: {fileID: 8300000, guid: 00fa44bc9b9b8d84991a411e6970cbac, type: 3}
+    backend: 0
+    model: gemini-3.8-flash-tts
+    voice: Kore
+    changeHash: c1aef50f5e7fea410406c167a8d3b598341eb4fd26c3db4139339cb2bc615132
+    markupSnapshot: "<style name=\"whispering urgently\">Wait... <pause len=\"short\"/> did you hear that?</style>\n<sound name=\"gasp\"/> I told you <emph>never</emph> to come back.\nThe <phoneme ipa=\"\u02C8v\xE6l.\u026A.\u0261\u0251\u02D0r\">Valigar</phoneme> are <prosody rate=\"slow\">coming</prosody>."
+    directionSnapshot: 
+    createdUtc: 2026-11-03T11:38:40.3781251Z
+    captions:
+    - start: 0.34854168
+      end: 2.4696667
+      text: Wait... did you hear that?
+    - start: 2.4696667
+      end: 5.8405623
+      text: '[gasp] I told you never to come back.'
+    - start: 5.8405623
+      end: 7.7475834
+      text: The Valigar are coming.
+    costUsd: 0.0018395
+    costBasis: derived
+    inputTokens: 25
+    outputTokens: 203
+    billedCharacters: 0

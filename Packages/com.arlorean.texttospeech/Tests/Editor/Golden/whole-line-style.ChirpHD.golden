@@ -1,0 +1,18 @@
+{
+  "input": {
+    "ssml": "<speak>Keep your voice down. They can hear us.</speak>"
+  },
+  "voice": {
+    "languageCode": "en-GB",
+    "name": "en-GB-Chirp3-HD-Charon"
+  },
+  "audioConfig": {
+    "audioEncoding": "LINEAR16",
+    "sampleRateHertz": 24000,
+    "speakingRate": 1
+  }
+}
+--- diagnostics ---
+Warning: Chirp: <style name="whispering"> dropped (no speaking styles); its words are kept.
+Warning: Chirp: <sound name="sigh"> dropped (no vocal sounds).
+Warning: Chirp: the Direction field has no equivalent and is ignored.

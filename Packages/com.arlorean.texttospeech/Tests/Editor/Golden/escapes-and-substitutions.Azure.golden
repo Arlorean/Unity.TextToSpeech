@@ -1,0 +1,3 @@
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="http://www.w3.org/2001/mstts" xml:lang="en-GB"><voice name="en-GB-RyanNeural">Tom &amp; Jerry said 5 &lt; 6, &quot;obviously&quot;. Visit the <sub alias="World Wide Web">WWW</sub>, ask the <say-as interpret-as="characters">AI</say-as> about <say-as interpret-as="cardinal">42</say-as> things.</voice></speak>
+--- diagnostics ---
+Warning: Azure: <sound name="hiccup"> dropped (no vocal sounds).
