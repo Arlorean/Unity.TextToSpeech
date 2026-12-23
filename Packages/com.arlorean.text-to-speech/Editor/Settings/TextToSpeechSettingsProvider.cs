@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace TextToSpeech.Editor
 {
@@ -10,9 +11,7 @@ namespace TextToSpeech.Editor
     sealed class TextToSpeechSettingsProvider : SettingsProvider
     {
         SerializedObject m_Settings;
-        readonly Dictionary<TtsBackendId, (MessageType type, string text)> m_TestStatus = new();
-        readonly HashSet<TtsBackendId> m_Testing = new();
-        readonly Dictionary<TtsBackendId, string> m_Unsaved = new();
+        const float LabelWidth = 200;
 
         TextToSpeechSettingsProvider() : base("Project/Text to Speech", SettingsScope.Project)
         {
@@ -22,96 +21,46 @@ namespace TextToSpeech.Editor
         [SettingsProvider]
         static SettingsProvider Create() => new TextToSpeechSettingsProvider();
 
-        public override void OnActivate(string searchContext, UnityEngine.UIElements.VisualElement rootElement)
+        public override void OnActivate(string searchContext, VisualElement rootElement)
         {
             m_Settings = new SerializedObject(TextToSpeechSettings.Instance);
+
+            var page = new ScrollView { style = { flexGrow = 1, paddingLeft = 10, paddingRight = 4 } };
+            page.Add(new Label(label) { style = { fontSize = 19, unityFontStyleAndWeight = FontStyle.Bold, marginTop = 2, marginBottom = 10 } });
+            page.Add(new Label("API keys") { style = { unityFontStyleAndWeight = FontStyle.Bold, marginLeft = 3 } });
+            page.Add(new HelpBox($"Keys are kept in {CredentialStore.Location}. They are never in Assets/ or a build.", HelpBoxMessageType.None));
+            foreach (var backend in TtsBackendRegistry.All) page.Add(new ApiKeyRow(backend, LabelWidth));
+            page.Add(new IMGUIContainer(DrawSettings));
+            rootElement.Add(page);
         }
 
-        public override void OnGUI(string searchContext)
+        void DrawSettings()
         {
+            EditorGUIUtility.labelWidth = LabelWidth;
             if (m_Settings == null || m_Settings.targetObject == null) m_Settings = new SerializedObject(TextToSpeechSettings.Instance);
 
-            using (new EditorGUI.IndentLevelScope())
+            VoiceListsRow();
+
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("Project settings", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("Asset", AssetDatabase.GetAssetPath(m_Settings.targetObject), EditorStyles.miniLabel);
+            m_Settings.Update();
+            var prop = m_Settings.GetIterator();
+            prop.NextVisible(true);   // skip m_Script
+            while (prop.NextVisible(false)) EditorGUILayout.PropertyField(prop, true);
+            m_Settings.ApplyModifiedProperties();
+
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("Gemini calibration", EditorStyles.boldLabel);
+            foreach (var price in TextToSpeechSettings.Instance.geminiPrices)
             {
-                EditorGUILayout.Space();
-                EditorGUILayout.LabelField("API keys", EditorStyles.boldLabel);
-                EditorGUILayout.HelpBox(
-                    $"Keys are kept in {CredentialStore.Location}. They are never in Assets/ or a build.", MessageType.None);
-
-                foreach (var backend in TtsBackendRegistry.All) KeyRow(backend);
-
-                EditorGUILayout.Space();
-                VoiceListsRow();
-
-                EditorGUILayout.Space();
-                EditorGUILayout.LabelField("Project settings", EditorStyles.boldLabel);
-                EditorGUILayout.LabelField("Asset", AssetDatabase.GetAssetPath(m_Settings.targetObject), EditorStyles.miniLabel);
-                m_Settings.Update();
-                var prop = m_Settings.GetIterator();
-                prop.NextVisible(true);   // skip m_Script
-                while (prop.NextVisible(false)) EditorGUILayout.PropertyField(prop, true);
-                m_Settings.ApplyModifiedProperties();
-
-                EditorGUILayout.Space();
-                EditorGUILayout.LabelField("Gemini calibration", EditorStyles.boldLabel);
-                foreach (var price in TextToSpeechSettings.Instance.geminiPrices)
-                {
-                    if (price == null || string.IsNullOrEmpty(price.model)) continue;
-                    var c = UsageTally.GetCalibration(price.model);
-                    EditorGUILayout.LabelField(price.model, c == null
-                        ? $"no takes yet · using {TextToSpeechSettings.Instance.geminiOutputTokensPerSecond:0.#} tokens/s"
-                        : $"{c.TokensPerSecond:0.0} tokens/s measured over {c.takes} take{(c.takes == 1 ? "" : "s")} ({c.seconds:0.0} s)",
-                        EditorStyles.miniLabel);
-                }
+                if (price == null || string.IsNullOrEmpty(price.model)) continue;
+                var c = UsageTally.GetCalibration(price.model);
+                EditorGUILayout.LabelField(price.model, c == null
+                    ? $"no takes yet · using {TextToSpeechSettings.Instance.geminiOutputTokensPerSecond:0.#} tokens/s"
+                    : $"{c.TokensPerSecond:0.0} tokens/s measured over {c.takes} take{(c.takes == 1 ? "" : "s")} ({c.seconds:0.0} s)",
+                    EditorStyles.miniLabel);
             }
-        }
-
-        void KeyRow(ITtsBackend backend)
-        {
-            var id = backend.Id;
-            var key = CredentialStore.GetKey(id);
-            var saved = key ?? "";
-            EditorGUILayout.BeginHorizontal();
-            var edited = EditorGUILayout.PasswordField(backend.DisplayName, m_Unsaved.TryGetValue(id, out var unsaved) ? unsaved : saved);
-            if (edited.Trim() == saved) m_Unsaved.Remove(id);
-            else m_Unsaved[id] = edited;
-            using (new EditorGUI.DisabledScope(!m_Unsaved.ContainsKey(id)))
-            {
-                if (GUILayout.Button("Save", GUILayout.Width(60))) SaveKey(id);
-            }
-            using (new EditorGUI.DisabledScope(m_Testing.Contains(id) || string.IsNullOrEmpty(key)))
-            {
-                if (GUILayout.Button(m_Testing.Contains(id) ? "Testing…" : "Test connection", GUILayout.Width(120)))
-                    TestConnection(backend);
-            }
-            EditorGUILayout.EndHorizontal();
-            if (m_TestStatus.TryGetValue(id, out var status)) EditorGUILayout.HelpBox(status.text, status.type);
-            EditorGUILayout.LabelField(" ", UsageText(id), EditorStyles.miniLabel);
-        }
-
-        void SaveKey(TtsBackendId id)
-        {
-            try
-            {
-                CredentialStore.SetKey(id, m_Unsaved[id]);
-                m_Unsaved.Remove(id);
-                m_TestStatus.Remove(id);
-                GUI.FocusControl(null);
-            }
-            catch (Exception e)
-            {
-                m_TestStatus[id] = (MessageType.Error, e.Message);
-            }
-        }
-
-        static string UsageText(TtsBackendId id)
-        {
-            var used = UsageTally.Get(id);
-            var free = UsageTally.FreeAllowance(id);
-            var month = DateTime.Now.ToString("MMMM", System.Globalization.CultureInfo.CurrentCulture);
-            return free == 0
-                ? $"{month}: {used:N0} characters (free tier, rate-limited)"
-                : $"{month}: {used:N0} / {free:N0} free characters ({100.0 * used / free:0.#}%)";
         }
 
         bool m_RefreshingVoices;
@@ -166,30 +115,6 @@ namespace TextToSpeech.Editor
             finally
             {
                 m_RefreshingVoices = false;
-                Repaint();
-            }
-        }
-
-        async void TestConnection(ITtsBackend backend)
-        {
-            m_Testing.Add(backend.Id);
-            m_TestStatus.Remove(backend.Id);
-            try
-            {
-                using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(20));
-                m_TestStatus[backend.Id] = (MessageType.Info, await backend.TestConnectionAsync(cts.Token));
-            }
-            catch (OperationCanceledException)
-            {
-                m_TestStatus[backend.Id] = (MessageType.Error, $"{backend.DisplayName}: timed out.");
-            }
-            catch (Exception e)
-            {
-                m_TestStatus[backend.Id] = (MessageType.Error, e.Message);
-            }
-            finally
-            {
-                m_Testing.Remove(backend.Id);
                 Repaint();
             }
         }

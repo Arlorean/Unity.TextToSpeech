@@ -6,12 +6,12 @@
 https://github.com/Arlorean/Unity.TextToSpeech.git?path=Packages/com.arlorean.text-to-speech
 ```
 
-In Unity, open **Window › Package Manager**, click **+** › **Install package from git URL...**, paste the URL above and click **Install**. To pin a release, add its tag to the end, for example `...?path=Packages/com.arlorean.text-to-speech#v0.2.0`.
+In Unity, open **Window › Package Manager**, click **+** › **Install package from git URL...**, paste the URL above and click **Install**. To pin a release, add its tag to the end, for example `...?path=Packages/com.arlorean.text-to-speech#v0.2.1`.
 
 Or add this line to `dependencies` in your project's `Packages/manifest.json`:
 
 ```json
-"com.arlorean.text-to-speech": "https://github.com/Arlorean/Unity.TextToSpeech.git?path=Packages/com.arlorean.text-to-speech#v0.2.0"
+"com.arlorean.text-to-speech": "https://github.com/Arlorean/Unity.TextToSpeech.git?path=Packages/com.arlorean.text-to-speech#v0.2.1"
 ```
 
 ---
