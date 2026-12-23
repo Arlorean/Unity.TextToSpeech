@@ -18,7 +18,7 @@ namespace TextToSpeech.Editor
         public bool IsConfigured(out string problem)
         {
             problem = string.IsNullOrEmpty(CredentialStore.GetKey(Id))
-                ? $"No Gemini API key set (Project Settings › Text to Speech, or {CredentialStore.EnvironmentVariable(Id)})."
+                ? "No Gemini API key set (Project Settings › Text to Speech)."
                 : null;
             return problem == null;
         }

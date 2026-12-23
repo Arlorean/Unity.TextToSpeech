@@ -15,7 +15,7 @@ namespace TextToSpeech.Editor
         public bool IsConfigured(out string problem)
         {
             problem = string.IsNullOrEmpty(CredentialStore.GetKey(Id))
-                ? $"No Azure Speech key set (Project Settings › Text to Speech, or {CredentialStore.EnvironmentVariable(Id)})."
+                ? "No Azure Speech key set (Project Settings › Text to Speech)."
                 : null;
             return problem == null;
         }

@@ -452,7 +452,7 @@ Every generated WAV (takes and samples, through `ClipStore.SaveTake`) carries it
 
 Keys live per machine, outside `Assets/`, and never enter version control or a build.
 
-- **Storage (`CredentialStore`):** `UserSettings/TextToSpeechCredentials.json` in the project folder (Unity's per-user folder, git-ignored; this repo's `.gitignore` also names the file explicitly). Environment variables `GEMINI_API_KEY`, `GOOGLE_TTS_API_KEY` and `AZURE_SPEECH_KEY` override the file, which suits CI or a shared machine.
+- **Storage (`CredentialStore`):** on Windows, Windows Credential Manager (generic credentials named `com.arlorean.text-to-speech/…`), so a key is entered once for every Unity project on the machine. Elsewhere, `UserSettings/TextToSpeechCredentials.json` in the project folder (git-ignored). Environment variables are not read.
 - **Entry:** a *Project Settings › Text to Speech* page (`SettingsProvider`) with masked key fields, the Azure region, and a **Test** button per backend.
 - **Restrict the Google keys:** in Google Cloud / AI Studio, limit each key to the one API it calls (Generative Language API, or Cloud Text-to-Speech API).
 

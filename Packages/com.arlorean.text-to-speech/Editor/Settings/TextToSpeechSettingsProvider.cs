@@ -6,12 +6,13 @@ using UnityEngine;
 
 namespace TextToSpeech.Editor
 {
-    /// <summary>Project Settings › Text to Speech: API keys (per machine), connection tests and the shared settings asset.</summary>
+    /// <summary>Project Settings › Text to Speech: API keys, connection tests and the shared settings asset.</summary>
     sealed class TextToSpeechSettingsProvider : SettingsProvider
     {
         SerializedObject m_Settings;
         readonly Dictionary<TtsBackendId, (MessageType type, string text)> m_TestStatus = new();
         readonly HashSet<TtsBackendId> m_Testing = new();
+        readonly Dictionary<TtsBackendId, string> m_Unsaved = new();
 
         TextToSpeechSettingsProvider() : base("Project/Text to Speech", SettingsScope.Project)
         {
@@ -35,8 +36,7 @@ namespace TextToSpeech.Editor
                 EditorGUILayout.Space();
                 EditorGUILayout.LabelField("API keys", EditorStyles.boldLabel);
                 EditorGUILayout.HelpBox(
-                    $"Keys are stored per machine in {CredentialStore.FilePath} (never in Assets/ or a build). " +
-                    "Environment variables override the file.", MessageType.None);
+                    $"Keys are kept in {CredentialStore.Location}. They are never in Assets/ or a build.", MessageType.None);
 
                 foreach (var backend in TtsBackendRegistry.All) KeyRow(backend);
 
@@ -69,18 +69,15 @@ namespace TextToSpeech.Editor
         void KeyRow(ITtsBackend backend)
         {
             var id = backend.Id;
-            var key = CredentialStore.GetKey(id, out var source);
+            var key = CredentialStore.GetKey(id);
+            var saved = key ?? "";
             EditorGUILayout.BeginHorizontal();
-            if (source == CredentialSource.Environment)
+            var edited = EditorGUILayout.PasswordField(backend.DisplayName, m_Unsaved.TryGetValue(id, out var unsaved) ? unsaved : saved);
+            if (edited.Trim() == saved) m_Unsaved.Remove(id);
+            else m_Unsaved[id] = edited;
+            using (new EditorGUI.DisabledScope(!m_Unsaved.ContainsKey(id)))
             {
-                using (new EditorGUI.DisabledScope(true))
-                    EditorGUILayout.TextField(backend.DisplayName, $"from ${CredentialStore.EnvironmentVariable(id)}");
-            }
-            else
-            {
-                EditorGUI.BeginChangeCheck();
-                var edited = EditorGUILayout.PasswordField(backend.DisplayName, key ?? "");
-                if (EditorGUI.EndChangeCheck()) CredentialStore.SetStoredKey(id, edited.Trim());
+                if (GUILayout.Button("Save", GUILayout.Width(60))) SaveKey(id);
             }
             using (new EditorGUI.DisabledScope(m_Testing.Contains(id) || string.IsNullOrEmpty(key)))
             {
@@ -90,6 +87,21 @@ namespace TextToSpeech.Editor
             EditorGUILayout.EndHorizontal();
             if (m_TestStatus.TryGetValue(id, out var status)) EditorGUILayout.HelpBox(status.text, status.type);
             EditorGUILayout.LabelField(" ", UsageText(id), EditorStyles.miniLabel);
+        }
+
+        void SaveKey(TtsBackendId id)
+        {
+            try
+            {
+                CredentialStore.SetKey(id, m_Unsaved[id]);
+                m_Unsaved.Remove(id);
+                m_TestStatus.Remove(id);
+                GUI.FocusControl(null);
+            }
+            catch (Exception e)
+            {
+                m_TestStatus[id] = (MessageType.Error, e.Message);
+            }
         }
 
         static string UsageText(TtsBackendId id)

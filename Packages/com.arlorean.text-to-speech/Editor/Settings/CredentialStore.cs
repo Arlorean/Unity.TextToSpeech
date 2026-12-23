@@ -1,18 +1,43 @@
 using System;
+#if !UNITY_EDITOR_WIN
 using System.IO;
 using UnityEngine;
+#endif
 
 namespace TextToSpeech.Editor
 {
-    public enum CredentialSource { None, File, Environment }
-
     /// <summary>
-    /// Per-machine API keys, kept in UserSettings/ (outside Assets/, never in a build).
-    /// Environment variables override the file.
+    /// The services' API keys. On Windows they are in Windows Credential Manager, entered once and shared by every
+    /// Unity project on the machine. Elsewhere they are in the project's UserSettings folder.
     /// </summary>
     public static class CredentialStore
     {
-        public const string FilePath = "UserSettings/TextToSpeechCredentials.json";
+#if UNITY_EDITOR_WIN
+        /// <summary>Where the keys are kept, in words for the settings page.</summary>
+        public const string Location = "Windows Credential Manager, shared by every Unity project on this computer";
+
+        /// <summary>The name a service's key has in Credential Manager.</summary>
+        /// <param name="id">The service.</param>
+        public static string TargetOf(TtsBackendId id) => "com.arlorean.text-to-speech/" + id switch
+        {
+            TtsBackendId.Gemini => "gemini-api-key",
+            TtsBackendId.ChirpHD => "google-tts-api-key",
+            TtsBackendId.Azure => "azure-speech-key",
+            _ => throw new ArgumentOutOfRangeException(nameof(id)),
+        };
+
+        static string Read(TtsBackendId id) => WindowsCredentialStore.Get(TargetOf(id));
+
+        static void Write(TtsBackendId id, string key)
+        {
+            if (key.Length == 0) WindowsCredentialStore.Delete(TargetOf(id));
+            else WindowsCredentialStore.Set(TargetOf(id), key);
+        }
+#else
+        const string FilePath = "UserSettings/TextToSpeechCredentials.json";
+
+        /// <summary>Where the keys are kept, in words for the settings page.</summary>
+        public const string Location = FilePath + ", for this project only";
 
         [Serializable]
         class Data
@@ -24,49 +49,30 @@ namespace TextToSpeech.Editor
 
         static Data s_Data;
 
-        public static string EnvironmentVariable(TtsBackendId id) => id switch
+        static string Read(TtsBackendId id)
         {
-            TtsBackendId.Gemini => "GEMINI_API_KEY",
-            TtsBackendId.ChirpHD => "GOOGLE_TTS_API_KEY",
-            TtsBackendId.Azure => "AZURE_SPEECH_KEY",
-            _ => throw new ArgumentOutOfRangeException(nameof(id)),
-        };
-
-        public static string GetKey(TtsBackendId id) => GetKey(id, out _);
-
-        public static string GetKey(TtsBackendId id, out CredentialSource source)
-        {
-            var env = Environment.GetEnvironmentVariable(EnvironmentVariable(id));
-            if (!string.IsNullOrWhiteSpace(env)) { source = CredentialSource.Environment; return env.Trim(); }
-            var stored = GetStoredKey(id);
-            source = string.IsNullOrWhiteSpace(stored) ? CredentialSource.None : CredentialSource.File;
-            return source == CredentialSource.None ? null : stored.Trim();
-        }
-
-        /// <summary>The key saved in the file, ignoring environment variables.</summary>
-        public static string GetStoredKey(TtsBackendId id)
-        {
-            var d = Load();
+            var data = Load();
             return id switch
             {
-                TtsBackendId.Gemini => d.geminiApiKey,
-                TtsBackendId.ChirpHD => d.googleTtsApiKey,
-                TtsBackendId.Azure => d.azureSpeechKey,
-                _ => null,
+                TtsBackendId.Gemini => data.geminiApiKey,
+                TtsBackendId.ChirpHD => data.googleTtsApiKey,
+                TtsBackendId.Azure => data.azureSpeechKey,
+                _ => throw new ArgumentOutOfRangeException(nameof(id)),
             };
         }
 
-        public static void SetStoredKey(TtsBackendId id, string key)
+        static void Write(TtsBackendId id, string key)
         {
-            var d = Load();
+            var data = Load();
             switch (id)
             {
-                case TtsBackendId.Gemini: d.geminiApiKey = key; break;
-                case TtsBackendId.ChirpHD: d.googleTtsApiKey = key; break;
-                case TtsBackendId.Azure: d.azureSpeechKey = key; break;
+                case TtsBackendId.Gemini: data.geminiApiKey = key; break;
+                case TtsBackendId.ChirpHD: data.googleTtsApiKey = key; break;
+                case TtsBackendId.Azure: data.azureSpeechKey = key; break;
+                default: throw new ArgumentOutOfRangeException(nameof(id));
             }
             Directory.CreateDirectory(Path.GetDirectoryName(FilePath));
-            File.WriteAllText(FilePath, JsonUtility.ToJson(d, true));
+            File.WriteAllText(FilePath, JsonUtility.ToJson(data, true));
         }
 
         static Data Load()
@@ -80,5 +86,21 @@ namespace TextToSpeech.Editor
             }
             return s_Data;
         }
+#endif
+
+        /// <summary>One service's API key.</summary>
+        /// <param name="id">The service.</param>
+        /// <returns>The key, or null when none is saved.</returns>
+        public static string GetKey(TtsBackendId id)
+        {
+            var key = Read(id)?.Trim();
+            return string.IsNullOrEmpty(key) ? null : key;
+        }
+
+        /// <summary>Saves one service's API key, or removes it.</summary>
+        /// <param name="id">The service.</param>
+        /// <param name="key">The key; null or blank removes the one saved.</param>
+        /// <exception cref="System.ComponentModel.Win32Exception">Windows refused to save or remove it.</exception>
+        public static void SetKey(TtsBackendId id, string key) => Write(id, key?.Trim() ?? "");
     }
 }

@@ -1,6 +1,6 @@
 {
   "name": "com.arlorean.text-to-speech",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "displayName": "Text to Speech",
   "description": "Editor tooling that turns dialogue lines written in a small SSML-like markup (VOML) into voiced AudioClips with timed captions, using Gemini TTS, Google Cloud Chirp 3 HD or Azure AI Speech. API keys stay on your machine and nothing calls a TTS service from a player build.",
   "unity": "6000.0",

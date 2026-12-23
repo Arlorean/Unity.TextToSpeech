@@ -6,12 +6,12 @@
 https://github.com/Arlorean/Unity.TextToSpeech.git?path=Packages/com.arlorean.text-to-speech
 ```
 
-In Unity, open **Window › Package Manager**, click **+** › **Install package from git URL...**, paste the URL above and click **Install**. To pin a release, add its tag to the end, for example `...?path=Packages/com.arlorean.text-to-speech#v0.1.1`.
+In Unity, open **Window › Package Manager**, click **+** › **Install package from git URL...**, paste the URL above and click **Install**. To pin a release, add its tag to the end, for example `...?path=Packages/com.arlorean.text-to-speech#v0.2.0`.
 
 Or add this line to `dependencies` in your project's `Packages/manifest.json`:
 
 ```json
-"com.arlorean.text-to-speech": "https://github.com/Arlorean/Unity.TextToSpeech.git?path=Packages/com.arlorean.text-to-speech#v0.1.1"
+"com.arlorean.text-to-speech": "https://github.com/Arlorean/Unity.TextToSpeech.git?path=Packages/com.arlorean.text-to-speech#v0.2.0"
 ```
 
 ---
@@ -44,13 +44,9 @@ The first time the tool runs, it creates a settings asset at `Assets/Settings/Te
 
 ### API keys
 
-Keys are saved per machine in `UserSettings/TextToSpeechCredentials.json`. Unity's standard `.gitignore` already excludes `UserSettings/`. You can also set them as environment variables, which take priority over the file:
+Enter each key once, in **Project Settings › Text to Speech**, and click **Save**. On Windows the keys are kept in Windows Credential Manager for your Windows account, so every Unity project on the computer uses them.
 
-| Service | Environment variable |
-| --- | --- |
-| Gemini | `GEMINI_API_KEY` |
-| Chirp 3 HD | `GOOGLE_TTS_API_KEY` |
-| Azure | `AZURE_SPEECH_KEY` |
+On macOS and Linux they are kept per project in `UserSettings/TextToSpeechCredentials.json`. Unity's standard `.gitignore` already excludes `UserSettings/`.
 
 ## Writing lines in VOML
 

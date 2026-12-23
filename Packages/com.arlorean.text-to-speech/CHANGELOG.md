@@ -4,6 +4,15 @@ All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-23
+
+### Changed
+- On Windows, API keys are kept in Windows Credential Manager, so each is entered once for every Unity project on the computer. Keys saved by an earlier version are not carried over: enter them again in **Project Settings › Text to Speech**.
+- A key is saved when you click **Save**, not as you type.
+
+### Removed
+- Environment variables are no longer read for API keys.
+
 ## [0.1.1] - 2026-12-14
 
 ### Changed
