@@ -58,7 +58,7 @@ VOML is a small XML dialect modelled on SSML. Type it directly into a Dialogue L
 The <phoneme ipa="ˈvæl.ɪ.ɡɑːr">Valigar</phoneme> are <prosody rate="slow">coming</prosody>.
 ```
 
-To insert a tag, pick it from **<Insert VOML Tag>** above the markup. It goes in at the caret or replaces the selection, and a tag that applies to words goes around the selected ones. Hover over a tag to see what it does. The menu also lists what Gemini acts on without a tag: `...`, `--` and commas for hesitation, and CAPITALS for stress. Captions show those as typed.
+To insert a tag, pick it from **\<Insert VOML Tag\>** above the markup. It goes in at the caret or replaces the selection, and a tag that applies to words goes around the selected ones. Hover over a tag to see what it does. The menu also lists what Gemini acts on without a tag: `...`, `--` and commas for hesitation, and CAPITALS for stress. Captions show those as typed.
 
 Each service supports different things. A tag that a service can't use is dropped, and the editor shows a warning, so nothing fails silently.
 
