@@ -4,6 +4,11 @@ All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-24
+
+### Added
+- **<Insert VOML Tag>** beside **Markup (VOML)** on the Dialogue Line inspector: a menu of common tags, each with a tooltip saying what it does. It inserts at the caret, or replaces the selection; a tag that applies to words goes around the selected ones. The menu also has what Gemini acts on without a tag: `...`, `--`, a comma and CAPITALS. One undo takes it out again.
+
 ## [0.2.1] - 2026-12-23
 
 ### Fixed

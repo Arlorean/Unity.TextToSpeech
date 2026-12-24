@@ -243,7 +243,7 @@ namespace TextToSpeech.Editor
             return result;
         }
 
-        sealed class Dropdown : AdvancedDropdown
+        internal sealed class Dropdown : AdvancedDropdown
         {
             /// <summary>AdvancedDropdownItem.tooltip is internal in Unity 6; set it by reflection when present.</summary>
             static readonly PropertyInfo s_Tooltip = typeof(AdvancedDropdownItem).GetProperty("tooltip",

@@ -37,13 +37,15 @@ namespace TextToSpeech.Editor
 
             m_Root.Add(new PropertyField(serializedObject.FindProperty(nameof(DialogueLine.actor))));
 
-            var markupLabel = new Label("Markup (VOML)") { style = { marginLeft = 3, marginTop = 4 } };
+            var markupRow = new VisualElement { style = { flexDirection = FlexDirection.Row, alignItems = Align.Center, marginTop = 4 } };
+            markupRow.Add(new Label("Markup (VOML)") { style = { marginLeft = 3, flexGrow = 1 } });
             var markup = new TextField { multiline = true, bindingPath = nameof(DialogueLine.markup) };
             markup.style.minHeight = 64;
             markup.style.whiteSpace = WhiteSpace.Normal;
             var mono = EditorGUIUtility.Load("Fonts/RobotoMono/RobotoMono-Regular.ttf") as Font;
             if (mono != null) markup.style.unityFontDefinition = FontDefinition.FromFont(mono);
-            m_Root.Add(markupLabel);
+            markupRow.Add(new VomlTagMenu(markup, serializedObject.FindProperty(nameof(DialogueLine.markup))));
+            m_Root.Add(markupRow);
             m_Root.Add(markup);
 
             m_Root.Add(new PropertyField(serializedObject.FindProperty(nameof(DialogueLine.direction))));

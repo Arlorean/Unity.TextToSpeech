@@ -6,12 +6,12 @@
 https://github.com/Arlorean/Unity.TextToSpeech.git?path=Packages/com.arlorean.text-to-speech
 ```
 
-In Unity, open **Window › Package Manager**, click **+** › **Install package from git URL...**, paste the URL above and click **Install**. To pin a release, add its tag to the end, for example `...?path=Packages/com.arlorean.text-to-speech#v0.2.1`.
+In Unity, open **Window › Package Manager**, click **+** › **Install package from git URL...**, paste the URL above and click **Install**. To pin a release, add its tag to the end, for example `...?path=Packages/com.arlorean.text-to-speech#v0.3.0`.
 
 Or add this line to `dependencies` in your project's `Packages/manifest.json`:
 
 ```json
-"com.arlorean.text-to-speech": "https://github.com/Arlorean/Unity.TextToSpeech.git?path=Packages/com.arlorean.text-to-speech#v0.2.1"
+"com.arlorean.text-to-speech": "https://github.com/Arlorean/Unity.TextToSpeech.git?path=Packages/com.arlorean.text-to-speech#v0.3.0"
 ```
 
 ---
@@ -57,6 +57,8 @@ VOML is a small XML dialect modelled on SSML. Type it directly into a Dialogue L
 <sound name="gasp"/> I told you <emph>never</emph> to come back.
 The <phoneme ipa="ˈvæl.ɪ.ɡɑːr">Valigar</phoneme> are <prosody rate="slow">coming</prosody>.
 ```
+
+To insert a tag, pick it from **<Insert VOML Tag>** above the markup. It goes in at the caret or replaces the selection, and a tag that applies to words goes around the selected ones. Hover over a tag to see what it does. The menu also lists what Gemini acts on without a tag: `...`, `--` and commas for hesitation, and CAPITALS for stress. Captions show those as typed.
 
 Each service supports different things. A tag that a service can't use is dropped, and the editor shows a warning, so nothing fails silently.
 
